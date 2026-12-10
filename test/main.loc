@@ -1,4 +1,4 @@
-module test-vector-rust (test)
+module vector-rust.test (test)
 
 import vector.test (test)
 import vector-rust
