@@ -160,9 +160,15 @@ pub fn morloc_vec_slice<A: Clone>(
         i = i.clamp(-1, n - 1);
         j = j.clamp(-1, n - 1);
     }
-    let mut out = Vec::new();
+    if k == 1 {
+        return xs.get(i as usize..j as usize).unwrap_or_default().to_vec();
+    }
+    // No longer a step reaches another element, and none can overflow.
+    let k = k.clamp(-n.max(1), n.max(1));
+    let count = if (k > 0) == (i < j) { ((j - i).unsigned_abs()).div_ceil(k.unsigned_abs()) as usize } else { 0 };
+    let mut out = Vec::with_capacity(count);
     let mut p = i;
-    while (k > 0 && p < j) || (k < 0 && p > j) {
+    for _ in 0..count {
         out.push(xs[p as usize].clone());
         p += k;
     }
